@@ -1,34 +1,79 @@
-# Meeting Assistant AI
+<div align="center">
 
-An end-to-end AI pipeline that converts raw meeting audio (`.mp3` or `.wav`) into timestamped transcripts and verified, structured JSON extracts of **action items**, **decisions**, and **open questions**.
+# 🎙️ MeetMind
 
-## Key Features
-- **Large Audio Chunking & Deduplication:** Uses `ffmpeg` (`imageio-ffmpeg`) to normalize audio to 16 kHz mono WAV and splits long recordings into 10-minute overlapping chunks (`600s` + `5s` overlap) to stay safely under API file-size limits without cutting off mid-sentence speech.
-- **Timestamped Speech-to-Text:** Transcribes audio chunks via **Groq** (`whisper-large-v3` by default) with verbose segment timestamps and midpoint filtering to eliminate duplicate overlap text.
-- **Schema-Enforced LLM Extraction:** Uses **Google GenAI** (`gemini-3.8-flash` by default) with **Pydantic** structured outputs to extract `action_items` (task, owner, deadline, active/cancelled status, supporting line IDs), `decisions`, and `open_questions`.
-- **Deterministic Hallucination Guardrails:** Cross-checks every extracted item against the original transcript lines using regex boundary matching (`said()`)—automatically stripping unsupported line references and resetting unverified owners or deadlines to `"unknown"`.
-- **SHA-256 Caching:** Hashes input audio files (`output/<filename>-<sha256_prefix>/`) so re-running the script on the same recording reuses `transcript.json` instead of paying for duplicate transcription calls.
+**Turn meeting recordings into reviewed, evidence-backed action items.**
 
-## Tech Stack
-- **Language:** Python 3
-- **Speech-to-Text:** Groq API (`whisper-large-v3`)
-- **LLM & Structured Outputs:** Google GenAI SDK (`google-genai`), Pydantic
-- **Audio Processing:** `imageio-ffmpeg`, Python `wave`
-- **Configuration:** `python-dotenv`
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![SQLite](https://img.shields.io/badge/DB-SQLite-003B57?logo=sqlite&logoColor=white)
+![Groq](https://img.shields.io/badge/STT-Groq%20Whisper-F55036)
+![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2)
 
-## Project Structure
+</div>
+
+## ✨ What it does
+
+| Feature | Details |
+|---|---|
+| 🎧 Audio or text input | Upload `.mp3`, `.wav` or a `.txt` transcript |
+| ✅ Structured notes | Action items, decisions and open questions |
+| 🔎 Evidence | Each extracted item links to transcript lines, with audio playback |
+| 🛡️ Checks | Items with no valid line are dropped; owners and deadlines not found in those lines become `unknown` |
+| 🧑‍⚖️ Human review | Add, edit, approve, cancel, delete and restore |
+| 📨 Follow-up | Message built from approved, active items only |
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    A[Audio] --> B[ffmpeg: 16 kHz chunks] --> C[Groq Whisper]
+    T[Text transcript] --> D
+    C --> D[Gemini + Pydantic schema] --> E[Code checks] --> F[Human review] --> G[(SQLite)]
+    F --> H[Follow-up message]
+```
+
+## 🚀 Run it
+
+```bash
+git clone https://github.com/prrajjakta/meeting_assistant_ai.git
+cd meeting_assistant_ai
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Create a `.env` file:
+
 ```text
-meeting_assistant_ai/
-├── main.py              # Audio chunking, Groq transcription, Gemini extraction, and verification pipeline
-├── requirements.txt     # Python dependencies
-├── .gitignore           # Excludes virtual environments, .env secrets, audio files, and generated outputs
-└── README.md            # Project documentation
+GROQ_API_KEY=your-key
+GEMINI_API_KEY=your-key
+```
 
-## Review app
+```bash
+streamlit run app.py
+```
 
-`app.py` is a Streamlit screen to play, edit, approve, delete and restore items. Reviews are saved in SQLite (`database.py`).
+## 📊 Evaluation
 
-## Run
-1. `pip install -r requirements.txt`
-2. Add `GROQ_API_KEY` and `GEMINI_API_KEY` to `.env`
-3. `streamlit run app.py`
+```bash
+python eval.py
+```
+
+Reports precision, recall, and owner, deadline and status accuracy on the labelled transcripts in `eval_cases.json`.
+
+## 📁 Structure
+
+```text
+main.py          transcription, extraction, verification
+app.py           Streamlit review screen
+core.py          files and review logic
+database.py      SQLite storage
+eval.py          scoring script
+eval_cases.json  labelled transcripts
+```
+
+## ⚠️ Limitations
+
+- Speakers are not identified, so "I'll do it" has an unknown owner.
+- A valid line number does not prove the line supports the item, so review before approving.
+- Audio is sent to Groq and transcripts to Google. Get consent before recording.
