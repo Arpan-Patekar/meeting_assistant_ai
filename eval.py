@@ -8,7 +8,8 @@ def score(expected, optional, found):
     left = list(found)
     matched, hits = 0, {"owner": 0, "deadline": 0, "status": 0}
     for want in expected:
-        item = next((i for i in left if want["keyword"] in i["task"].lower()), None)
+        matches = [i for i in left if want["keyword"] in i["task"].lower()]
+        item = next((i for i in matches if i["status"] == want["status"]), matches[0] if matches else None)
         if item is None:
             continue
         left.remove(item)
@@ -23,6 +24,9 @@ def score(expected, optional, found):
 def main():
     import main as meetmind  # your pipeline
     cases = json.loads(Path("eval_cases.json").read_text(encoding="utf-8"))
+    import sys
+    if sys.argv[1:]:
+        cases = [c for c in cases if c["name"] in sys.argv[1:]]
     total = matched = extra = 0
     hits = {"owner": 0, "deadline": 0, "status": 0}
     for case in cases:

@@ -80,6 +80,7 @@ Rules:
 - deadline: copy the exact words spoken (e.g. "by Friday"). Do not convert to a date.
 - Use "unknown" whenever the owner or deadline is not clearly stated. Never guess.
 - A task that was later dropped or withdrawn has status "cancelled". If it changed, report only the final version.
+- Reassigning a task is a change, not a cancellation: return ONE item with the new owner.
 - lines: the line numbers that support the item, including where the owner and deadline are said.
 - Write each item as one clear sentence in your own words. Do not copy speech.
 - Include the final go-ahead or approval if the group gives one.
