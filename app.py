@@ -10,7 +10,8 @@ import core
 import main  # your script: transcribe() and extract()
 
 st.set_page_config(page_title="MeetMind", layout="wide")
-st.title("MeetMind")
+st.title("🎙️ MeetMind")
+st.caption("Meeting recordings to evidence-backed notes")
 
 uploaded = st.file_uploader("Meeting recording or transcript", type=["mp3", "wav", "txt"])
 if not uploaded:
@@ -76,8 +77,11 @@ with left:
             st.markdown(f"**[{line['id']}] {time_label}** {line['text']}")
 
 with right:
-    for group, heading in zip(core.GROUPS, ("Action items", "Decisions", "Open questions")):
-        st.subheader(heading)
+    names = ("Action items", "Decisions", "Open questions")
+    tabs = st.tabs([f"{n} ({sum(not i.get('deleted') for i in review[g])})"
+                    for g, n in zip(core.GROUPS, names)])
+    for group, tab in zip(core.GROUPS, tabs):
+      with tab:
         visible = [i for i in review[group] if not i.get("deleted")]
         if not visible:
             st.info("None found.")
@@ -135,3 +139,29 @@ with right:
                         st.rerun()
     st.subheader("Follow-up message")
     st.code(core.follow_up(review), language=None, wrap_lines=True)
+import summary
+
+
+def ranges(ids):
+    spans = []
+    for i in sorted(set(ids)):
+        if spans and i == spans[-1][1] + 1:
+            spans[-1][1] = i
+        else:
+            spans.append([i, i])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in spans)
+
+
+st.subheader("Meeting summary")
+if (folder / "summary.json").exists() or st.button("Generate summary"):
+    try:
+        result = summary.summarise(folder, lines)
+        for heading, points in result.items():
+            st.markdown(f"**{heading.title()}**")
+            for point in points:
+                st.markdown(f"- {point['text']}")
+                st.caption(f"Lines {ranges(point['lines'])}")
+            if not points:
+                st.caption("None found.")
+    except Exception as error:
+        st.error(f"Summary failed: {error}. Try again later.")
