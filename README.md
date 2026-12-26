@@ -77,3 +77,12 @@ eval_cases.json  labelled transcripts
 - Speakers are not identified, so "I'll do it" has an unknown owner.
 - A valid line number does not prove the line supports the item, so review before approving.
 - Audio is sent to Groq and transcripts to Google. Get consent before recording.
+
+## Results
+
+Gemini 3.5 Flash Lite on 40 short scripted transcripts (33 expected tasks):
+37 cases passed, 97% precision, 97% recall.
+
+- Extraction only; audio transcription is not measured.
+- Some cases were used while improving the prompt and scorer.
+- Known failures: a reassigned task can also appear as cancelled; one Hinglish task with no owner was missed.
