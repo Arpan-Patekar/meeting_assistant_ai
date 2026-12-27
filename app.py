@@ -152,21 +152,25 @@ def ranges(ids):
     return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in spans)
 
 
-with left:
-    st.subheader("Meeting summary")
-    if (folder / "summary.json").exists() or st.button("Generate summary"):
-        try:
-            result = summary.summarise(folder, lines)
-            for heading, points in result.items():
-                with st.container(border=True):
-                    st.markdown(f"#### {heading.title()}")
-                    for point in points:
-                        st.markdown(f"- {point['text']}")
-                        with st.expander(f"Source lines: {ranges(point['lines'])}"):
-                            for line in lines:
-                                if line["id"] in point["lines"]:
-                                    st.caption(f"[{line['id']}] {line['text']}")
-                    if not points:
-                        st.caption("None found.")
-        except Exception as error:
-            st.error(f"Summary failed: {error}. Try again later.")
+st.subheader("Meeting summary")
+if (folder / "summary.json").exists() or st.button("Generate summary"):
+    try:
+        result = summary.summarise(folder, lines)
+
+        def show(heading, points):
+            with st.container(border=True):
+                st.markdown(f"#### {heading}")
+                for point in points:
+                    with st.expander(point["text"]):
+                        st.caption(f"Lines: {ranges(point['lines'])}")
+                if not points:
+                    st.caption("None found.")
+
+        first, second = st.columns(2)
+        with first:
+            show("Overview", result["overview"])
+        with second:
+            show("Topics", result["topics"])
+        show("Risks", result["risks"])
+    except Exception as error:
+        st.error(f"Summary failed: {error}. Try again later.")
