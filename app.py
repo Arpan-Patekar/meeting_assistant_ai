@@ -71,7 +71,7 @@ if not is_text:
 left, right = st.columns([3, 2])
 with left:
     st.subheader("Transcript")
-    with st.container(height=420):
+    with st.container(height=350):
         for line in lines:
             time_label = "" if is_text else main.stamp(line["start"])
             st.markdown(f"**[{line['id']}] {time_label}** {line['text']}")
