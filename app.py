@@ -9,8 +9,8 @@ import streamlit as st
 import core
 import main  # your script: transcribe() and extract()
 
-st.set_page_config(page_title="MeetMind", layout="wide")
-st.title("🎙️ MeetMind")
+st.set_page_config(page_title="Meeting Assistant", layout="wide")
+st.title("🎙️ Meeting Assistant")
 st.caption("Meeting recordings to evidence-backed notes")
 
 uploaded = st.file_uploader("Meeting recording or transcript", type=["mp3", "wav", "txt"])
