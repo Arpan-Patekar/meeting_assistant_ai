@@ -86,3 +86,31 @@ Gemini 3.5 Flash Lite on 40 short scripted transcripts (33 expected tasks):
 - Extraction only; audio transcription is not measured.
 - Some cases were used while improving the prompt and scorer.
 - Known failures: a reassigned task can also appear as cancelled; one Hinglish task with no owner was missed.
+
+## Screenshots
+
+### Review action items and follow-up
+
+![Review action items and follow-up](screenshots/review.png)
+
+### Check every item against its source
+
+![Check every item against its source](screenshots/evidence.png)
+
+### Meeting summary with line references
+
+![Meeting summary with line references](screenshots/summary.png)
+
+### Dashboard across meetings
+
+![Dashboard across meetings](screenshots/dashboard.png)
+
+### Search and filter all tasks
+
+![Search and filter all tasks](screenshots/tasks.png)
+
+### Evaluation on 40 scripted transcripts
+
+![Evaluation on 40 scripted transcripts](screenshots/evaluation.png)
+
+*The summary example uses a recording from the AMI Meeting Corpus (CC BY 4.0).*
