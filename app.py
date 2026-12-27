@@ -71,7 +71,7 @@ if not is_text:
 left, right = st.columns([3, 2])
 with left:
     st.subheader("Transcript")
-    with st.container(height=600):
+    with st.container(height=420):
         for line in lines:
             time_label = "" if is_text else main.stamp(line["start"])
             st.markdown(f"**[{line['id']}] {time_label}** {line['text']}")
@@ -152,16 +152,21 @@ def ranges(ids):
     return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in spans)
 
 
-st.subheader("Meeting summary")
-if (folder / "summary.json").exists() or st.button("Generate summary"):
-    try:
-        result = summary.summarise(folder, lines)
-        for heading, points in result.items():
-            st.markdown(f"**{heading.title()}**")
-            for point in points:
-                st.markdown(f"- {point['text']}")
-                st.caption(f"Lines {ranges(point['lines'])}")
-            if not points:
-                st.caption("None found.")
-    except Exception as error:
-        st.error(f"Summary failed: {error}. Try again later.")
+with left:
+    st.subheader("Meeting summary")
+    if (folder / "summary.json").exists() or st.button("Generate summary"):
+        try:
+            result = summary.summarise(folder, lines)
+            for heading, points in result.items():
+                with st.container(border=True):
+                    st.markdown(f"#### {heading.title()}")
+                    for point in points:
+                        st.markdown(f"- {point['text']}")
+                        with st.expander(f"Source lines: {ranges(point['lines'])}"):
+                            for line in lines:
+                                if line["id"] in point["lines"]:
+                                    st.caption(f"[{line['id']}] {line['text']}")
+                    if not points:
+                        st.caption("None found.")
+        except Exception as error:
+            st.error(f"Summary failed: {error}. Try again later.")
