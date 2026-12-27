@@ -7,7 +7,9 @@ import streamlit as st
 
 import database
 
-st.set_page_config(page_title="MeetMind Dashboard", layout="wide")
+st.set_page_config(page_title="Dashboard", layout="wide")
+import nav
+nav.sidebar()
 st.title("Dashboard")
 
 with closing(database.connect()) as conn:

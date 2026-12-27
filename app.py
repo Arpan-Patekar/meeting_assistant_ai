@@ -10,6 +10,8 @@ import core
 import main  # your script: transcribe() and extract()
 
 st.set_page_config(page_title="Meeting Assistant", layout="wide")
+import nav
+nav.sidebar()
 st.title("🎙️ Meeting Assistant")
 st.caption("Meeting recordings to evidence-backed notes")
 
@@ -71,7 +73,7 @@ if not is_text:
 left, right = st.columns([3, 2])
 with left:
     st.subheader("Transcript")
-    with st.container(height=350):
+    with st.container(height=300):
         for line in lines:
             time_label = "" if is_text else main.stamp(line["start"])
             st.markdown(f"**[{line['id']}] {time_label}** {line['text']}")
