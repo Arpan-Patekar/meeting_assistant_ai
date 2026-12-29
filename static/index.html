@@ -255,8 +255,10 @@
       $('upload-label').textContent = file.name;
 
       if (file.size > 4.4 * 1024 * 1024) {
-        $('upload-status').innerHTML = `<span style="color:#f87171;">File too large (${(file.size / 1024 / 1024).toFixed(1)} MB). Vercel limit is 4.5 MB — compress the MP3 or upload a .txt transcript.</span>`;
-        return;
+     if (file.size > 100 * 1024 * 1024) {
+    $('upload-status').innerHTML = `<span style="color:#f87171;">File too large (${(file.size / 1024 / 1024).toFixed(1)} MB). Max limit is 100 MB.</span>`;
+    return;
+    }
       }
 
       $('upload-status').innerHTML = `<span class="spinner"></span>Processing with Sarvam &amp; Gemini...`;
