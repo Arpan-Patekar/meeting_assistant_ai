@@ -9,6 +9,7 @@ dependencies = [
     "sarvamai",
     "google-genai",
     "python-dotenv",
+    "imageio-ffmpeg",
 ]
 
 [tool.vercel]
