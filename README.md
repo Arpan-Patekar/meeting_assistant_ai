@@ -11,10 +11,7 @@ Turn meeting recordings and text transcripts into structured notes, traceable ac
 <br/>
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20MeetMind-ff7a1a?style=for-the-badge)](https://meeting-assistant-ai-7xka.onrender.com/)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Sarvam AI](https://img.shields.io/badge/Voice%20AI-Sarvam-ff7a1a?style=for-the-badge)](https://www.sarvam.ai/)
-[![Google Drive](https://img.shields.io/badge/Drive-View_Files-0F9D58?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1OJ70SuJHyjqF8qisVgDu2tcURSOIxLjd?usp=sharing)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-Watch_Now-0F9D58?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1OJ70SuJHyjqF8qisVgDu2tcURSOIxLjd?usp=sharing)
 
 <br/>
 
