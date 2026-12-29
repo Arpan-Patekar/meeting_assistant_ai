@@ -152,42 +152,10 @@ Collaboration and source hosting
 
 ---
 
-## ⚠️ Important notes before trying MeetMind
-
 > [!CAUTION]
-> ❗ **Server cold start**
->
-> MeetMind is currently deployed on Render's free tier.
-> After a period of inactivity, the server may spin down.
-> The initial visit may take around 50–60 seconds or longer.
-> Please allow the application time to load.
->
-> *(Future fix: Always-on hosting and improved deployment infrastructure.)*
-
-> [!CAUTION]
-> ❗ **100 MB audio upload limit**
->
-> Individual audio uploads are currently limited to **100 MB**.
-> Larger recordings should be compressed or divided into smaller files.
->
-> *(Future fix: Resumable uploads, audio compression and asynchronous background processing.)*
-
-> [!CAUTION]
-> ❗ **Processing multiple meetings**
->
-> Before uploading another meeting, perform a hard refresh if you also intend to generate its summary. This is a temporary workaround for a known frontend session-state issue.
-> Save or copy any unsaved results before refreshing.
->
-> **Mac (Chrome/Firefox):** Cmd + Shift + R
->
-> **Mac (Safari):** Option + Cmd + R
->
-> **Windows/Linux:** Ctrl + Shift + R
->
-> *(Future fix: Independent meeting sessions, automatic state resets and improved frontend state management.)*
+> Please read the [important notes before trying MeetMind](#important-notes-before-trying-meetmind), mentioned at the end of this README.
 
 ---
-
 
 ## ✨ The idea
 
@@ -515,6 +483,26 @@ for continued engineering and product development.
 - [ ] Additional export and sharing options
 
 These are proposed improvements, not currently implemented features.
+
+---
+
+## Important notes before trying MeetMind
+
+**❗ Server cold start:** Render's free-tier server may spin down after 15 minutes of inactivity. The initial visit may take approximately 50–60 seconds or longer.
+
+*(Future fix: Always-on hosting and improved deployment infrastructure.)*
+
+**❗ Audio upload limit:** Individual audio uploads are currently limited to **100 MB**.
+
+*(Future fix: Larger uploads, audio compression and background processing.)*
+
+**❗ Processing multiple meetings:** Perform a hard refresh before uploading another meeting if you intend to generate its summary. Save any unsaved results before refreshing.
+
+- **Mac (Chrome/Firefox):** `Cmd + Shift + R`
+- **Mac (Safari):** `Option + Cmd + R`
+- **Windows/Linux:** `Ctrl + Shift + R`
+
+*(Future fix: Independent meeting sessions and automatic frontend state resets.)*
 
 ---
 
