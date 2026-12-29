@@ -1,9 +1,11 @@
 """Stores reviewed items in SQLite."""
 import json
+import os
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 
-DB = "meetmind.db"
+DB = str(Path("/tmp/meetmind.db") if os.getenv("VERCEL") else Path("meetmind.db"))
 GROUPS = ("action_items", "decisions", "open_questions")
 
 
@@ -15,6 +17,7 @@ def connect():
         kind TEXT NOT NULL,
         data TEXT NOT NULL)""")
     return conn
+
 
 def save_review(recording, review):
     with closing(connect()) as conn, conn:
