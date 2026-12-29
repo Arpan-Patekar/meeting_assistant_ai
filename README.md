@@ -2,115 +2,158 @@
 
 # 🎙️ MeetMind
 
-**Turn meeting recordings into reviewed, evidence-backed action items.**
+**Turn meeting recordings into reviewed, evidence-backed meeting notes.**
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
-![SQLite](https://img.shields.io/badge/DB-SQLite-003B57?logo=sqlite&logoColor=white)
-![Groq](https://img.shields.io/badge/STT-Groq%20Whisper-F55036)
-![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2)
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
+![Sarvam](https://img.shields.io/badge/Speech-Sarvam-6A5ACD)
+![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2)
 
 </div>
 
-## ✨ What it does
+## What it does
 
-| Feature | Details |
+MeetMind turns meeting audio or text transcripts into structured meeting notes that people can review and use.
+
+- **Audio and text input:** Upload MP3, WAV, or TXT files.
+- **Transcription:** Uses Sarvam Saaras for audio transcription.
+- **Structured extraction:** Uses Google Gemini to identify action items, decisions, and open questions.
+- **Evidence and review:** Review extracted information and its supporting transcript context.
+- **Translation:** Translate meeting content with Sarvam Mayura.
+- **Text-to-speech:** Listen to generated speech with Sarvam Bulbul.
+- **Summaries and follow-ups:** Generate a meeting summary and follow-up content.
+
+## How it works
+
+1. Upload an audio recording or text transcript.
+2. Audio is processed using Sarvam speech recognition.
+3. Google Gemini extracts structured meeting information.
+4. Review the extracted notes and action items.
+5. Translate meeting content or listen to generated speech.
+6. Generate a meeting summary and follow-up message.
+
+## Technology stack
+
+| Component | Technology |
 |---|---|
-| 🎧 Audio or text input | Upload `.mp3`, `.wav` or a `.txt` transcript |
-| ✅ Structured notes | Action items, decisions and open questions |
-| 🔎 Evidence | Each extracted item links to transcript lines, with audio playback |
-| 🛡️ Checks | Items with no valid line are dropped; owners and deadlines not found in those lines become `unknown` |
-| 🧑‍⚖️ Human review | Add, edit, approve, cancel, delete and restore |
-| 📨 Follow-up | Message built from approved, active items only |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, FastAPI |
+| Speech recognition | Sarvam Saaras |
+| Information extraction | Google Gemini |
+| Translation | Sarvam Mayura |
+| Text-to-speech | Sarvam Bulbul |
+| Audio processing | FFmpeg via imageio-ffmpeg |
+| Structured data | Pydantic |
+| Persistence | SQLite |
 
-## 🧠 How it works
+## Run locally
 
-```mermaid
-flowchart LR
-    A[Audio] --> B[ffmpeg: 16 kHz chunks] --> C[Groq Whisper]
-    T[Text transcript] --> D
-    C --> D[Gemini + Pydantic schema] --> E[Code checks] --> F[Human review] --> G[(SQLite)]
-    F --> H[Follow-up message]
-```
+### Requirements
 
-## 🚀 Run it
+- Python 3.12 or later
+- A Sarvam API key
+- A Google Gemini API key
+
+### 1. Get the project
 
 ```bash
-git clone https://github.com/prrajjakta/meeting_assistant_ai.git
+git clone https://github.com/Arpan-Patekar/meeting_assistant_ai.git
 cd meeting_assistant_ai
-python -m venv .venv && source .venv/bin/activate
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows, activate it with:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file:
+### 4. Configure API keys
+
+Create a `.env` file in the project root:
 
 ```text
-GROQ_API_KEY=your-key
-GEMINI_API_KEY=your-key
+SARVAM_API_KEY=your-sarvam-api-key
+GEMINI_API_KEY=your-gemini-api-key
 ```
+
+Do not commit `.env` or share your API keys.
+
+### 5. Start the application
 
 ```bash
-streamlit run app.py
+python -m uvicorn index:app --reload
 ```
 
-## 📊 Evaluation
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Serve the application |
+| POST | `/api/upload` | Upload and process a meeting file |
+| POST | `/api/translate` | Translate meeting content |
+| POST | `/api/tts` | Generate speech |
+| POST | `/api/summary` | Generate a meeting summary |
+| POST | `/api/review` | Review extracted meeting information |
+
+## Project structure
+
+```text
+index.py           FastAPI application and API routes
+main.py            Transcription and Gemini extraction
+core.py            Audio processing and review logic
+summary.py         Meeting summary generation
+database.py        SQLite persistence
+static/
+  index.html       Frontend interface
+eval.py            Extraction evaluation script
+eval_cases.json    Labelled evaluation transcripts
+eval_results.txt   Saved evaluation output
+```
+
+## Evaluation
+
+The saved evaluation output records results from 40 scripted transcripts containing 33 expected tasks:
+
+- 37 cases passed.
+- Precision: 97%.
+- Recall: 97%.
+- Owner accuracy: 97%.
+- Deadline accuracy: 100%.
+- Status accuracy: 100%.
+
+These are previously recorded results for the scripted extraction evaluation. They are not a fresh run and should not be interpreted as real-world accuracy or end-to-end performance for transcription, translation, or speech generation. The test set is small and was used during prompt and scorer development.
+
+To run the evaluation script:
 
 ```bash
 python eval.py
 ```
 
-Reports precision, recall, and owner, deadline and status accuracy on the labelled transcripts in `eval_cases.json`.
+The script makes model API calls. Check API availability and potential usage costs before running it.
 
-## 📁 Structure
+## Limitations and privacy
 
-```text
-main.py          transcription, extraction, verification
-app.py           Streamlit review screen
-core.py          files and review logic
-database.py      SQLite storage
-eval.py          scoring script
-eval_cases.json  labelled transcripts
-```
+- Extracted notes should be reviewed before being treated as final meeting records.
+- Automated extraction can miss context or assign an unknown owner when the transcript does not make responsibility clear.
+- Audio and meeting text are sent to the relevant external AI services for processing. Obtain appropriate consent before recording or uploading meeting content.
+- Keep API keys private and out of version control.
 
-## ⚠️ Limitations
+## Live application
 
-- Speakers are not identified, so "I'll do it" has an unknown owner.
-- A valid line number does not prove the line supports the item, so review before approving.
-- Audio is sent to Groq and transcripts to Google. Get consent before recording.
-
-## Results
-
-Gemini 3.5 Flash Lite on 40 short scripted transcripts (33 expected tasks):
-37 cases passed, 97% precision, 97% recall.
-
-- Extraction only; audio transcription is not measured.
-- Some cases were used while improving the prompt and scorer.
-- Known failures: a reassigned task can also appear as cancelled; one Hinglish task with no owner was missed.
-
-## Screenshots
-
-### Review action items and follow-up
-
-![Review action items and follow-up](screenshots/review.png)
-
-### Check every item against its source
-
-![Check every item against its source](screenshots/evidence.png)
-
-### Meeting summary with line references
-
-![Meeting summary with line references](screenshots/summary.png)
-
-### Dashboard across meetings
-
-![Dashboard across meetings](screenshots/dashboard.png)
-
-### Search and filter all tasks
-
-![Search and filter all tasks](screenshots/tasks.png)
-
-### Evaluation on 40 scripted transcripts
-
-![Evaluation on 40 scripted transcripts](screenshots/evaluation.png)
-
-*The summary example uses a recording from the AMI Meeting Corpus (CC BY 4.0).*
+[MeetMind](https://meeting-assistant-ai-7xka.onrender.com)
