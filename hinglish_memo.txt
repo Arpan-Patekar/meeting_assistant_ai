@@ -1,0 +1,20 @@
+Rahul: Chalo start karte hain. Agenda hai app launch, payment bug aur marketing.
+Sneha: Payment bug abhi bhi aa raha hai. UPI se pay karne pe kabhi kabhi double deduction ho raha hai.
+Rahul: Ye serious hai. Amit, tum isko dekh loge?
+Amit: Haan, main Wednesday tak fix kar dunga.
+Sneha: Fix ke baad testing main kar lungi, Thursday ko.
+Rahul: Good. Login page ka redesign bhi karna tha na?
+Priya: Haan, but abhi rehne dete hain. Launch ke baad dekhenge.
+Rahul: Okay, to wo postpone. Marketing ka kya scene hai?
+Priya: Instagram posts main bana dungi, Friday tak.
+Amit: Ek baar influencer collab bhi try kar sakte hain.
+Rahul: Idea accha hai, but budget dekhna padega. Abhi decide nahi karte.
+Sneha: Play Store listing ka description kaun likhega?
+Rahul: Priya, tum likh do.
+Priya: Mujhe time nahi milega yaar.
+Rahul: Theek hai, main hi kar leta hoon. Kal tak bhej dunga.
+Amit: Sorry, Wednesday nahi ho payega, server migration bhi hai. Thursday pakka.
+Sneha: Phir testing Friday ko karungi.
+Rahul: Done. Aur launch date 5 January final rakhte hain.
+Neha: Main beta users ko mail bhej dungi.
+Rahul: Perfect. Bas itna hi, thanks everyone.
