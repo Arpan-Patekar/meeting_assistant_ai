@@ -1,2 +1,15 @@
+[project]
+name = "meetmind"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "python-multipart",
+    "uvicorn",
+    "sarvamai",
+    "google-genai",
+    "python-dotenv",
+]
+
 [tool.vercel]
 entrypoint = "index:app"
