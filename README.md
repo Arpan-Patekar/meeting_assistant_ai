@@ -23,6 +23,172 @@ Turn meeting recordings and text transcripts into structured notes, traceable ac
 
 ---
 
+
+## ⚙️ Technology showcase
+
+<div align="center">
+
+<h2>Powered by Sarvam AI</h2>
+
+<a href="https://www.sarvam.ai/">
+  <img src="https://www.google.com/s2/favicons?domain=sarvam.ai&sz=128" width="90" alt="Sarvam AI">
+</a>
+
+<p><strong>Indian-language intelligence at the heart of MeetMind</strong></p>
+
+<table>
+<tr>
+<td align="center" width="33%">
+<h2>🎙️</h2>
+<strong>Saaras</strong>
+<p>Speech to Text</p>
+</td>
+<td align="center" width="33%">
+<h2>🌐</h2>
+<strong>Mayura</strong>
+<p>Translation</p>
+</td>
+<td align="center" width="33%">
+<h2>🔊</h2>
+<strong>Bulbul</strong>
+<p>Text to Speech</p>
+</td>
+</tr>
+</table>
+
+<h2>Engineered with</h2>
+
+<h3>🧠 Artificial Intelligence</h3>
+
+<table>
+<tr>
+<td align="center" width="300">
+<img src="https://cdn.simpleicons.org/googlegemini/4285F4" width="65" alt="Google Gemini">
+<h3>Google Gemini</h3>
+Structured information extraction
+</td>
+</tr>
+</table>
+
+<h3>⚙️ Backend & Database</h3>
+
+<table>
+<tr>
+<td align="center" width="200">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="65" alt="Python">
+<h3>Python</h3>
+Core application logic
+</td>
+<td align="center" width="200">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" width="65" alt="FastAPI">
+<h3>FastAPI</h3>
+REST API backend
+</td>
+<td align="center" width="200">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" width="65" alt="SQLite">
+<h3>SQLite</h3>
+Data persistence
+</td>
+</tr>
+</table>
+
+<h3>🎨 Frontend & User Experience</h3>
+
+<table>
+<tr>
+<td align="center" width="200">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="65" alt="HTML5">
+<h3>HTML5</h3>
+Application structure
+</td>
+<td align="center" width="200">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="65" alt="CSS3">
+<h3>CSS3</h3>
+Visual experience
+</td>
+<td align="center" width="200">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="65" alt="JavaScript">
+<h3>JavaScript</h3>
+Interactive workflows
+</td>
+</tr>
+</table>
+
+<h3>🎧 Audio Processing & Cloud Infrastructure</h3>
+
+<table>
+<tr>
+<td align="center" width="300">
+<img src="https://cdn.simpleicons.org/ffmpeg/007808" width="65" alt="FFmpeg">
+<h3>FFmpeg</h3>
+Audio preprocessing
+</td>
+<td align="center" width="300">
+<img src="https://cdn.simpleicons.org/render/46E3B7" width="65" alt="Render">
+<h3>Render</h3>
+Cloud deployment
+</td>
+</tr>
+</table>
+
+<h3>🛠️ Development & Version Control</h3>
+
+<table>
+<tr>
+<td align="center" width="300">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="60" alt="Git">
+<h3>Git</h3>
+Version control
+</td>
+<td align="center" width="300">
+<img src="https://cdn.simpleicons.org/github/888888" width="60" alt="GitHub">
+<h3>GitHub</h3>
+Collaboration and source hosting
+</td>
+</tr>
+</table>
+
+</div>
+
+---
+
+## ⚠️ Important notes before trying MeetMind
+
+> [!CAUTION]
+> ❗ **Server cold start**
+>
+> MeetMind is currently deployed on Render's free tier.
+> After a period of inactivity, the server may spin down.
+> The initial visit may take around 50–60 seconds or longer.
+> Please allow the application time to load.
+>
+> *(Future fix: Always-on hosting and improved deployment infrastructure.)*
+
+> [!CAUTION]
+> ❗ **100 MB audio upload limit**
+>
+> Individual audio uploads are currently limited to **100 MB**.
+> Larger recordings should be compressed or divided into smaller files.
+>
+> *(Future fix: Resumable uploads, audio compression and asynchronous background processing.)*
+
+> [!CAUTION]
+> ❗ **Processing multiple meetings**
+>
+> Before uploading another meeting, perform a hard refresh if you also intend to generate its summary. This is a temporary workaround for a known frontend session-state issue.
+> Save or copy any unsaved results before refreshing.
+>
+> **Mac (Chrome/Firefox):** Cmd + Shift + R
+>
+> **Mac (Safari):** Option + Cmd + R
+>
+> **Windows/Linux:** Ctrl + Shift + R
+>
+> *(Future fix: Independent meeting sessions, automatic state resets and improved frontend state management.)*
+
+---
+
+
 ## ✨ The idea
 
 Meetings are full of decisions, deadlines, ownership changes, risks, and follow-up tasks. But after the call ends, someone still has to replay the recording, write the minutes, identify who owns what, translate information for teammates, and make sure nothing slips through the cracks.
@@ -54,6 +220,37 @@ MeetMind accepts an audio recording or a text transcript and uses AI to turn it 
 The goal is not to replace human judgement. MeetMind makes the important parts easier to find, inspect, correct, and share.
 
 ---
+
+
+## 🌟 Why MeetMind stands out
+
+MeetMind is designed to turn conversations into actionable,
+reviewable and accessible meeting intelligence.
+
+| Capability | Value |
+|---|---|
+| 🇮🇳 Multilingual workflows | Designed for Indian-language and code-switched conversations |
+| 🔍 Evidence-linked extraction | Trace extracted commitments back to supporting transcript lines |
+| 🎯 Action-oriented intelligence | Capture actions, decisions and questions, not just summaries |
+| 👤 Responsibility tracking | Identify owners and deadlines when available |
+| 🔊 Voice-to-action-to-voice | Combine transcription, extraction, translation and speech |
+| 🛡️ Human-in-the-loop review | Verify AI-generated information before acting |
+| 📩 Follow-up generation | Turn meeting insights into shareable follow-up messages |
+
+---
+
+## 🎯 Real-world use cases
+
+| Audience | How MeetMind helps |
+|---|---|
+| 🎓 Students | Organize group projects and academic responsibilities |
+| 🚀 Startups | Capture stand-up discussions and product decisions |
+| 💼 Project teams | Track commitments, owners and deadlines |
+| 🌐 Multilingual workplaces | Make meeting insights accessible across language preferences |
+| 🤝 Community organizations | Convert discussions into structured follow-ups |
+
+---
+
 
 ## 🖥️ Meet the product
 
@@ -261,19 +458,6 @@ meeting_assistant_ai/
 
 ---
 
-## 👥 Team
-
-Built collaboratively by:
-
-| Team member | Contribution |
-|---|---|
-| **Prajakta** (`@prrajjakta`) | MeetMind team member |
-| **Arpan Patekar** (`@Arpan-Patekar`) | MeetMind team member |
-
-*Add each member's submission email in the official hackathon form, as requested by the organizers.*
-
----
-
 ## 🌐 Links
 
 - **Live application:** [meeting-assistant-ai-7xka.onrender.com](https://meeting-assistant-ai-7xka.onrender.com/)
@@ -298,5 +482,81 @@ Built collaboratively by:
 ### Built with voice, language, and a bias for follow-through.
 
 **MeetMind · Sarvam AI Hackathon · 2026**
+
+</div>
+
+---
+
+
+## 🔮 Future roadmap
+
+MeetMind is a working hackathon prototype with opportunities
+for continued engineering and product development.
+
+### Phase 1 — Reliability
+
+- [ ] Fix frontend session-state issues
+- [ ] Improve hosting reliability and cold-start latency
+- [ ] Improve error handling and processing feedback
+- [ ] Support larger audio recordings
+
+### Phase 2 — Meeting intelligence
+
+- [ ] Speaker identification
+- [ ] Automatic deadline normalization
+- [ ] Improved handling of ambiguous commitments
+- [ ] Search across previous meetings
+
+### Phase 3 — Collaboration and productivity
+
+- [ ] Calendar and task-management integrations
+- [ ] Collaborative meeting workspaces
+- [ ] Automated meeting reminders
+- [ ] Additional export and sharing options
+
+These are proposed improvements, not currently implemented features.
+
+---
+
+## 👥 Meet the minds behind MeetMind
+
+<div align="center">
+
+<h2>Team MeetMind</h2>
+
+<p><em>Two builders. One shared vision.</em></p>
+
+<table>
+<tr>
+<td align="center" width="300">
+<a href="https://github.com/prrajjakta">
+<img src="https://github.com/prrajjakta.png?size=200" width="140" alt="Prajakta Padwalkar">
+</a>
+<h2>Prajakta Padwalkar</h2>
+<p>Co-creator & Developer</p>
+<a href="https://github.com/prrajjakta">
+<img src="https://img.shields.io/badge/GitHub-prrajjakta-181717?style=for-the-badge&logo=github" alt="Prajakta GitHub">
+</a>
+</td>
+<td align="center" width="300">
+<a href="https://github.com/Arpan-Patekar">
+<img src="https://github.com/Arpan-Patekar.png?size=200" width="140" alt="Arpan Patekar">
+</a>
+<h2>Arpan Patekar</h2>
+<p>Co-creator & Developer</p>
+<a href="https://github.com/Arpan-Patekar">
+<img src="https://img.shields.io/badge/GitHub-Arpan--Patekar-181717?style=for-the-badge&logo=github" alt="Arpan GitHub">
+</a>
+</td>
+</tr>
+</table>
+
+<br>
+
+<h3>Every voice matters. Every decision counts.</h3>
+
+<p><em>Every commitment deserves follow-through.</em></p>
+
+<strong>Built for the Sarvam AI Hackathon · December 2026</strong>
 
 </div>
