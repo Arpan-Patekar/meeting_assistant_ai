@@ -2,6 +2,7 @@
 import base64
 import os
 import re
+import traceback
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -51,31 +52,31 @@ def serve_home():
 
 @app.post("/api/upload")
 async def upload_meeting(file: UploadFile = File(...)):
-    name = file.filename or "meeting.mp3"
-    suffix = Path(name).suffix.lower()
-    if suffix not in (".mp3", ".wav", ".txt"):
-        raise HTTPException(status_code=400, detail="Only .mp3, .wav, or .txt files are supported.")
-
-    data = await file.read()
-    is_text = suffix == ".txt"
-
-    missing = [
-        k for k in (("GEMINI_API_KEY",) if is_text else ("SARVAM_API_KEY", "GEMINI_API_KEY"))
-        if not os.getenv(k)
-    ]
-    if missing:
-        raise HTTPException(status_code=500, detail=f"Missing env vars: {', '.join(missing)}")
-
-    folder = core.folder_for(name, data)
-    folder.mkdir(parents=True, exist_ok=True)
-    audio_path = folder / f"source{suffix}"
-    if not audio_path.exists():
-        audio_path.write_bytes(data)
-
-    transcript_file = folder / "transcript.json"
-    items_file = folder / "items.json"
-
     try:
+        name = file.filename or "meeting.mp3"
+        suffix = Path(name).suffix.lower()
+        if suffix not in (".mp3", ".wav", ".txt"):
+            raise HTTPException(status_code=400, detail="Only .mp3, .wav, or .txt files are supported.")
+
+        data = await file.read()
+        is_text = suffix == ".txt"
+
+        missing = [
+            k for k in (("GEMINI_API_KEY",) if is_text else ("SARVAM_API_KEY", "GEMINI_API_KEY"))
+            if not os.getenv(k)
+        ]
+        if missing:
+            raise HTTPException(status_code=500, detail=f"Missing env vars: {', '.join(missing)}")
+
+        folder = core.folder_for(name, data)
+        folder.mkdir(parents=True, exist_ok=True)
+        audio_path = folder / f"source{suffix}"
+        if not audio_path.exists():
+            audio_path.write_bytes(data)
+
+        transcript_file = folder / "transcript.json"
+        items_file = folder / "items.json"
+
         if is_text and not transcript_file.exists():
             rows = [r.strip() for r in data.decode("utf-8-sig", errors="replace").splitlines() if r.strip()]
             if len(rows) == 1:
@@ -98,21 +99,24 @@ async def upload_meeting(file: UploadFile = File(...)):
 
         review = core.load_review(folder)
         sum_data = core.read(folder / "summary.json") if (folder / "summary.json").exists() else None
+
+        return {
+            "filename": name,
+            "folder_name": folder.name,
+            "is_text": is_text,
+            "lines": transcript,
+            "review": review,
+            "summary": sum_data,
+            "languages": core.LANGUAGES,
+            "followup": core.follow_up(review),
+        }
     except HTTPException:
         raise
     except Exception as err:
-        raise HTTPException(status_code=500, detail=str(err))
-
-    return {
-        "filename": name,
-        "folder_name": folder.name,
-        "is_text": is_text,
-        "lines": transcript,
-        "review": review,
-        "summary": sum_data,
-        "languages": core.LANGUAGES,
-        "followup": core.follow_up(review),
-    }
+        return JSONResponse(
+            status_code=500,
+            content={"detail": f"{type(err).__name__}: {err}\n\n{traceback.format_exc()[-500:]}"},
+        )
 
 
 @app.post("/api/translate")
