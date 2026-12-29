@@ -80,6 +80,8 @@
       border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px;
       transition: border-color .2s, background .2s;
     }
+    select { color-scheme: dark; }
+    select option { background: #14141f; color: #f5f5f7; }
     select:focus, .file-box:hover { outline: none; border-color: var(--accent); background: rgba(255,255,255,.08); }
     .file-box { text-align: center; cursor: pointer; display: block; border-style: dashed; word-break: break-word; }
 
@@ -202,7 +204,10 @@
 
         <div class="grid-2">
           <div class="glass">
-            <h3 style="margin-top:0;">Transcript</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;">
+              <h3 style="margin:0;">Transcript</h3>
+              <button class="ghost" id="btn-translate-transcript" style="padding:6px 14px;font-size:12px;">Translate</button>
+            </div>
             <div class="scroll" id="transcript-box"></div>
           </div>
 
@@ -242,7 +247,7 @@
   </div>
 
   <script>
-    let state = { data: null, activeGroup: 'action_items', followupText: '', summaryLines: [] };
+    let state = { data: null, activeGroup: 'action_items', followupText: '', summaryLines: [], transcriptTranslated: false };
     const $ = id => document.getElementById(id);
     const fmtStamp = s => {
       const m = Math.floor((s || 0) / 60), sec = Math.floor((s || 0) % 60);
@@ -276,6 +281,7 @@
         }
         if (!res.ok) throw new Error(json.detail || 'Upload failed');
         state.data = json;
+        state.transcriptTranslated = false;
         $('upload-status').textContent = 'Ready!';
         render();
       } catch (err) {
@@ -283,8 +289,19 @@
       }
     });
 
-    $('lang-select').addEventListener('change', () => { if (state.data) renderFollowup(); });
+    $('lang-select').addEventListener('change', () => {
+      if (!state.data) return;
+      updateMeta();
+      renderFollowup();
+      if (state.transcriptTranslated) renderTranscript(true);
+    });
+
     $('speaker-select').addEventListener('change', () => { if (state.data) updateMeta(); });
+
+    $('btn-translate-transcript').addEventListener('click', () => {
+      if (!state.data) return;
+      renderTranscript(!state.transcriptTranslated);
+    });
 
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -316,16 +333,51 @@
         <div class="stat"><b>${cnt('open_questions')}</b><span>Questions</span></div>
       `;
 
-      $('transcript-box').innerHTML = d.lines.map(l => `
+      renderTranscript(false);
+      renderNotes();
+      renderFollowup();
+      renderSummary();
+    }
+
+    async function renderTranscript(translate = false) {
+      const d = state.data;
+      const lang = $('lang-select').value;
+      const btn = $('btn-translate-transcript');
+      let lines = d.lines;
+
+      if (translate && lang !== 'en-IN') {
+        btn.disabled = true;
+        btn.textContent = 'Translating...';
+        try {
+          const joined = d.lines.map(l => l.text).join('\n');
+          const res = await fetch('/api/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: joined, target_lang: lang, folder_name: d.folder_name })
+          });
+          const j = await res.json();
+          if (res.ok && j.text) {
+            const parts = j.text.split('\n');
+            lines = d.lines.map((l, idx) => ({ ...l, text: parts[idx] || l.text }));
+          }
+        } catch (err) {
+          console.error('Transcript translation failed:', err);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Show Original';
+          state.transcriptTranslated = true;
+        }
+      } else {
+        btn.textContent = 'Translate';
+        state.transcriptTranslated = false;
+      }
+
+      $('transcript-box').innerHTML = lines.map(l => `
         <div class="row">
           <div><span class="line-id">[${l.id}]</span>${d.is_text ? '' : `<span class="stamp">${fmtStamp(l.start)}</span>`}</div>
           <div style="font-size:13px;line-height:1.5;margin-top:4px;color:#e5e7eb;">${l.text}</div>
         </div>
       `).join('');
-
-      renderNotes();
-      renderFollowup();
-      renderSummary();
     }
 
     function renderNotes() {
