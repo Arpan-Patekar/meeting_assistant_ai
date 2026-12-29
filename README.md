@@ -174,35 +174,6 @@ Add links or brief outcomes here only for checkpoints your team actually complet
 
 ---
 
-## 📊 Evaluation
-
-The repository includes a scripted extraction evaluation (`eval.py`, `eval_cases.json`, and `eval_results.txt`).
-
-The saved evaluation output records:
-
-| Measure | Recorded result |
-|---|---:|
-| Scripted transcript cases | 40 |
-| Expected tasks | 33 |
-| Cases passed | 37 |
-| Precision | 97% |
-| Recall | 97% |
-| Owner accuracy | 97% |
-| Deadline accuracy | 100% |
-| Status accuracy | 100% |
-
-**How to interpret these numbers:** These are previously recorded results from a small, scripted extraction evaluation. They are not a fresh run and should not be interpreted as real-world accuracy or end-to-end performance. The evaluation measures text-based task extraction, not the complete audio transcription, translation, or text-to-speech pipeline. The test set was used during prompt and scorer development.
-
-To run the evaluation locally:
-
-```bash
-python eval.py
-```
-
-The script makes model API calls. Check API availability and possible usage costs before running it.
-
----
-
 ## 🚀 Run MeetMind locally
 
 ### Requirements
@@ -283,9 +254,6 @@ meeting_assistant_ai/
 ├── static/
 │   └── index.html       # Frontend interface
 ├── screenshots/         # Product screenshots used in this README
-├── eval.py              # Extraction evaluation script
-├── eval_cases.json      # Labelled evaluation transcripts
-├── eval_results.txt     # Saved evaluation output
 ├── requirements.txt
 ├── pyproject.toml
 └── vercel.json
