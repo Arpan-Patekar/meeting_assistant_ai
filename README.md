@@ -153,7 +153,7 @@ Collaboration and source hosting
 ---
 
 > [!CAUTION]
-> Please read the [important notes before trying MeetMind](#important-notes-before-trying-meetmind), mentioned at the end of this README.
+> Please read the [important notes before trying MeetMind](#-important-notes-before-trying-meetmind), mentioned at the end of this README.
 
 ---
 
@@ -486,7 +486,7 @@ These are proposed improvements, not currently implemented features.
 
 ---
 
-## Important notes before trying MeetMind
+## ⚠️ Important notes before trying MeetMind
 
 **❗ Server cold start:** Render's free-tier server may spin down after 15 minutes of inactivity. The initial visit may take approximately 50–60 seconds or longer.
 
