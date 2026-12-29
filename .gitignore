@@ -11,3 +11,6 @@ main_old.py
 *.db
 
 .venv/
+
+# Allow sample Hinglish recording
+!hinglish_memo.wav
