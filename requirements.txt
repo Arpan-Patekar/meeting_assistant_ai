@@ -3,4 +3,5 @@ python-multipart
 uvicorn
 sarvamai
 google-genai
+imageio-ffmpeg
 python-dotenv

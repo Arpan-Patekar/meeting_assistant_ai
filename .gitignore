@@ -10,3 +10,4 @@ main_old.py
 .vscode/
 *.db
 
+.venv/
